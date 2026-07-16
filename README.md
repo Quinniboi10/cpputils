@@ -6,7 +6,7 @@
 
 Usage: `traced_assert(condition);`
 
-Custom traced_assert that outputs stack trace along with file and line number. Automatically optimized away when NDEBUG is defined.
+Custom traced_assert that outputs stack trace along with file and line number. Automatically optimized away when NDEBUG is defined. Since `traced_assert` is a macro, it is not in the cpputils namespace.
 
 *This header is automatically included in multiple places. To fall back to assert() from \<cassert\>, define CPPUTILS_USE_CASSERT
 
@@ -31,7 +31,7 @@ Example: `1h 41m 0s` or `104ms`
 **Stopwatch\<Precision\>**  
 Class for timing events and arbitrary precisions
 ```cpp
-Stopwatch<Precision> // Type, std::chrono::milliseconds for example
+Stopwatch<Precision>(); // Type, std::chrono::milliseconds for example
 // Starts counting automatically upon construction
 
 void start(); // Unpause, reset time to 0, and start counting
@@ -52,3 +52,18 @@ ExpMovingAvg(int smoothing factor = 30);
 void step(int value); // Steps the EMA with the given value
 double get(); // Returns the current EMA
 ```
+
+## progbar.h
+> Requires C++11  
+> Expects fmt at ../external/fmt/fmt/format.h*
+
+**ProgressBar**  
+Class for keeping exponential moving averages
+```cpp
+ProgressBar();
+
+std::string report(int value); // Steps the EMA with the given value
+double get(); // Returns the current EMA
+```
+
+*For reference, see this repo. To include from another library, manually include fmt before using any fmt dependent library.
