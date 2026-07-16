@@ -1,18 +1,15 @@
 #pragma once
 
-#include <stacktrace>
-#include <iostream>
-
-#ifdef CPPUTILS_USE_CASSERT
-    #include <cassert>
-#endif
-
-namespace cpputils {
 #ifndef NDEBUG
     #ifdef CPPUTILS_USE_CASSERT
+        #include <cassert>
+
         #define traced_assert(x) assert(x)
-        #define traced_assert_msg(x, msg) assert(x&& msg)
+        #define traced_assert_msg(x, msg) assert((x) && (msg))
     #else
+        #include <stacktrace>
+        #include <iostream>
+
         #define traced_assert(x) \
             if (!(x)) { \
                 std::cout << std::endl << std::endl << std::stacktrace::current() << std::endl << "Assertion failed: " << #x << ", file " << __FILE__ << ", line " << __LINE__ << std::endl; \
@@ -29,4 +26,3 @@ namespace cpputils {
     #define traced_assert(x) ;
     #define traced_assert_msg(x, msg) ;
 #endif
-}
