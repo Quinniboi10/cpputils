@@ -40,3 +40,15 @@ u64 elapsed(); // Returns elapsed time using whatever units were passed as the t
 void pause(); // Pauses the stopwatch
 void resume(); // Unpauses the stopwatch
 ```
+
+## ema.h
+> Requires C++11
+
+**ExpMovingAvg**  
+Class for keeping exponential moving averages
+```cpp
+ExpMovingAvg(int smoothing factor = 30);
+
+void step(int value); // Steps the EMA with the given value
+double get(); // Returns the current EMA
+```
