@@ -3,6 +3,7 @@
 #include <chrono>
 #include <string>
 
+#include "assert.h"
 #include "numbers.h"
 
 namespace cpputils {
