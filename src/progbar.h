@@ -6,6 +6,7 @@
 #include "../external/fmt/fmt/format.h"
 #endif
 
+#include <optional>
 #include <sstream>
 
 namespace cpputils {
@@ -13,11 +14,13 @@ namespace cpputils {
         Stopwatch<std::chrono::milliseconds> start;
         u64 total;
         u64 bar_width;
+        std::string units;
 
-        ProgressBar(const u64 total, const u64 bar_width) {
+        ProgressBar(const u64 total, const u64 bar_width, const std::string& units = "") {
             start.start();
             this->total = total;
             this->bar_width = bar_width;
+            this->units = units;
         }
 
         std::string report(const u64 progress) {
@@ -38,7 +41,7 @@ namespace cpputils {
             const u64 elapsed      = std::max<u64>(start.elapsed(), 1);
             const u64 ms_remaining = (this->total - progress) * elapsed / std::max<u64>(progress, 1);
 
-            out << fmt::format(" {}/{} at {:.2f} per sec with {} remaining", progress, this->total, static_cast<float>(progress) / elapsed * 1000, format_time(ms_remaining));
+            out << fmt::format(" {}/{} at {:.2f}{} per sec with {} remaining", progress, this->total, static_cast<float>(progress) / elapsed * 1000, units, format_time(ms_remaining));
 
             return out.str();
         }
